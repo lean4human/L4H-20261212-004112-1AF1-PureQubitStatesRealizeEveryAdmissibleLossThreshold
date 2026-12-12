@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero loss and the maximum loss leaving two parties both occur, and the smallest admissible pair is two parties and zero loss.",
+      "clause": "admissible-parameters",
+      "conclusion": "Each admissible pair enters the existence conclusion with its own possible choice of normalized state.",
+      "definitions": "Natural numbers encode the nonnegative loss count, and adding two gives the source upper bound with ordinary integer arithmetic.",
+      "dependencies": "The encoding uses natural number arithmetic and the number of sites of the finite party type.",
+      "hypotheses": "The proposition requires at least two parties and at least two survivors at the entangled threshold.",
+      "nonvacuity": "For every party count of at least two, zero loss is admissible. Both loss-set sizes fit in the party set.",
+      "quantifiers": "The party count and the loss number are both universally quantified before the existential state.",
+      "scope_and_credit": "Section Six, open problem a gives the inclusive range, and Section Three introduces three parties as the first nontrivial example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two sites give four joint basis labels and support the Bell-state boundary case at zero loss.",
+      "clause": "normalized-pure-qubit-witness",
+      "conclusion": "Existence supplies one normalized pure qubit state satisfying the three clauses for the given pair.",
+      "definitions": "A function from joint basis labels to complex amplitudes is a tensor-basis coordinate vector. The sum of squared moduli is its squared norm.",
+      "dependencies": "The finite function type supplies every joint label for the norm sum and for the density matrix indices.",
+      "hypotheses": "Each site has exactly two local basis labels and the witness has norm one in the whole tensor product.",
+      "nonvacuity": "For each party count a computational-basis vector has norm one. It still needs to satisfy all three resistance clauses to be a witness.",
+      "quantifiers": "The state is chosen once after both parameters and before the universal tests over all loss sets.",
+      "scope_and_credit": "Section Six, open problem a asks about pure qubit states. Section Five, Conjecture One allows the local dimension to vary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the two-party boundary the projector has four joint basis labels and the same trace-one normalization.",
+      "clause": "pure-state-density",
+      "conclusion": "The matrix is the pure-state projector used as the input for all entanglement and marginal tests.",
+      "definitions": "The outer product multiplies the row amplitude by the complex conjugate of the column amplitude.",
+      "dependencies": "The matrix outer product and pointwise complex star implement the ket-bra in the chosen product basis.",
+      "hypotheses": "The normalization of the chosen vector makes its positive rank-one matrix have trace one.",
+      "nonvacuity": "Unit norm forces at least one nonzero amplitude and gives a nonzero positive rank-one operator.",
+      "quantifiers": "Every coefficient of the matrix uses the same chosen amplitude function, evaluated at its row and column labels.",
+      "scope_and_credit": "The pure-state qualifier comes from Section Six, open problem a. Section Four, subsection B uses pure-state projectors for its examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty loss set has a single empty assignment, so tracing it gives the original operator under the canonical reindexing.",
+      "clause": "trace-out-loss-set",
+      "conclusion": "The output matrix is indexed by the retained sites and is the partial trace over the named set.",
+      "definitions": "The code reindexes by lost sites and their complement, and then sums entries with equal row and column labels on the lost factor.",
+      "dependencies": "The joining function combines complementary assignments. The first-factor trace sums the diagonal blocks in those assignments.",
+      "hypotheses": "The lost collection is a finite set of original party labels and each party carries the same finite local basis.",
+      "nonvacuity": "Both admissible loss sizes leave at least one site, and there is a finite loss set for each size.",
+      "quantifiers": "For each loss set and each pair of retained basis labels, the trace sums over all basis assignments on lost sites.",
+      "scope_and_credit": "Section Three specifies tracing away the lost subsystems. The notation in Section Four also uses traces over chosen parties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single survivor, any density matrix has a decomposition with one term whose sole factor is that density matrix.",
+      "clause": "full-separability",
+      "conclusion": "Such a decomposition gives full separability, and entanglement is the failure of the predicate.",
+      "definitions": "A local density matrix is positive semidefinite with trace one. The product of its entries across all sites gives a tensor-product entry.",
+      "dependencies": "The density-state subtype fixes positivity and trace one, and the finite tensor entries use the same local basis as the marginals.",
+      "hypotheses": "The weights are real and nonnegative and sum to one. The entrywise equality holds for every row and column.",
+      "nonvacuity": "Taking one product term with weight one satisfies the predicate for a product state. The unit weight sum excludes an empty decomposition.",
+      "quantifiers": "The test quantifies over a finite family of weights and over one local density factor for each term and each surviving site.",
+      "scope_and_credit": "Section Three gives the separability condition and Appendix A uses the sufficient case of diagonal marginals. The predicate is full separability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero loss the first conjunct agrees with the empty-loss test up to the canonical basis reindexing.",
+      "clause": "initial-entanglement",
+      "conclusion": "The first conjunct requires that the unreduced projector has no fully separable decomposition.",
+      "definitions": "The initial matrix is the normalized vector outer product, and entanglement is the negation of full separability.",
+      "dependencies": "This conjunct uses the pure-state density map and the finite product-mixture separability test.",
+      "hypotheses": "The argument uses the same candidate pure state and the original finite set of all sites.",
+      "nonvacuity": "The presence of at least two original sites allows nonproduct pure states and makes this condition meaningful.",
+      "quantifiers": "The initial entanglement requirement applies once to each candidate witness before any loss.",
+      "scope_and_credit": "Section Three begins the definition with an entangled state of the original parties, which supplies this explicit conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero loss selects just the empty set, and the largest admissible loss leaves two sites in every marginal.",
+      "clause": "entangled-after-exact-loss",
+      "conclusion": "Every marginal at the stated threshold is entangled, expressed as failure of full separability.",
+      "definitions": "Finite-set cardinality fixes the number lost, and the trace operation returns the density matrix on the complement.",
+      "dependencies": "The conjunct uses the same pure-state density matrix, finite partial trace and separability predicate for every set.",
+      "hypotheses": "The cardinality premise selects exactly the given loss size, which leaves at least two sites under the global parameter bound.",
+      "nonvacuity": "The loss-size bound ensures subsets of the required size exist for every admissible pair of parameters.",
+      "quantifiers": "The universal quantifier covers every loss set of exactly the prescribed size for the already chosen state.",
+      "scope_and_credit": "This is the first bullet of the Section Three definition, incorporated by the authors into open problem a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero resistance this is every one-party loss. At maximal resistance the retained system consists of one site.",
+      "clause": "separable-after-one-additional-loss",
+      "conclusion": "Every marginal for that loss size admits a fully separable decomposition. Further partial traces of product mixtures preserve separability.",
+      "definitions": "The next loss size is the prescribed number plus one. Full separability is the finite convex product decomposition of the marginal.",
+      "dependencies": "The same partial trace and separability predicate are applied positively here to the normalized pure-state density matrix.",
+      "hypotheses": "The cardinality premise and the upper parameter bound leave at least one surviving site for every test.",
+      "nonvacuity": "The next larger size is positive and at most the number of sites minus one, so subsets at that size exist.",
+      "quantifiers": "This universal quantifier ranges over all sets with the next larger cardinality and uses the same state as the other conjuncts.",
+      "scope_and_credit": "This is the second bullet of the Section Three definition. It imposes a common threshold under all choices of lost parties.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46639021259d14f7fe982b0321ef5de031319d5dd3114a78ca36a85a0d27daac",
+  "repository": "lean4human/L4H-20261212-004112-1AF1-PureQubitStatesRealizeEveryAdmissibleLossThreshold",
+  "reviewer_operation": "site-review-uFzLs4kv1vEYmMzfQkk1V1-oRQ1-8JgyMtRbnMUVwqs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of Section Six in the first preprint explicitly asks whether pure qubit states exist for every admissible loss parameter. The subject and both bullets in the Section Three definition require an initially entangled state, entangled marginals for every loss set of the specified size, and fully separable marginals for every loss set of the next size. The argument order supplies one normalized pure state per pair of parameters before the loss sets are quantified. The local basis has two elements at each site. Section Four describes permutation symmetry as an available search strategy, so the loss-set uniformity is the symmetry used for acceptance. The English and Chinese statements and assumptions both preserve these conditions.",
+  "source_digest": "d1a3883734c247f221baacf8a2fe04d5e78564d3aea21e5c6bf71a30d88d896c",
+  "target_id": "proposition"
+}

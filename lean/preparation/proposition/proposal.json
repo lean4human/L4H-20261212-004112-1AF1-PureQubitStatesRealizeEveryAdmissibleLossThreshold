@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $N\\ge 2$ and every integer $m$ with $0\\le m\\le N-2$",
+      "id": "admissible-parameters",
+      "lean_fragment": "∀ N m : ℕ, 2 ≤ N → m + 2 ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes N}$ with the following properties?",
+      "id": "normalized-pure-qubit-witness",
+      "lean_fragment": "∃ ψ : (Fin N → Fin 2) → ℂ,\n      (∑ x, Complex.normSq (ψ x)) = 1 ∧ PureQubitLoss.IsMResistant m ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pure-state density matrix $\\rho=|\\psi\\rangle\\langle\\psi|$",
+      "id": "pure-state-density",
+      "lean_fragment": "noncomputable def PureQubitLoss.rankOneDensity {n : Type*} [Fintype n]\n    (v : n → ℂ) : Matrix n n ℂ :=\n  vecMulVec v (star v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partial trace $\\operatorname{Tr}_J$ removes the parties in $J$.",
+      "id": "trace-out-loss-set",
+      "lean_fragment": "PureQubitLoss.partialTraceFirst\n    (ρ.submatrix (fun q => PureQubitLoss.joinLocal J q.1 q.2)\n      (fun q => PureQubitLoss.joinLocal J q.1 q.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state on a set of parties is fully separable if it is a finite convex combination of tensor products of local density matrices, each positive semidefinite with trace one.",
+      "id": "full-separability",
+      "lean_fragment": "∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → V → PureQubitLoss.DensityState L),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pure-state density matrix $\\rho=|\\psi\\rangle\\langle\\psi|$ is entangled.",
+      "id": "initial-entanglement",
+      "lean_fragment": "(¬ PureQubitLoss.IsFullySeparableLocal (PureQubitLoss.rankOneDensity ψ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every set $J$ of exactly $m$ qubits, the reduced state $\\operatorname{Tr}_J(\\rho)$ is entangled.",
+      "id": "entangled-after-exact-loss",
+      "lean_fragment": "(∀ J : Finset V, J.card = m →\n    ¬ PureQubitLoss.IsFullySeparableLocal\n      (PureQubitLoss.partialTraceLocal (PureQubitLoss.rankOneDensity ψ) J))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every set $J$ of exactly $m+1$ qubits, the reduced state $\\operatorname{Tr}_J(\\rho)$ is fully separable.",
+      "id": "separable-after-one-additional-loss",
+      "lean_fragment": "(∀ J : Finset V, J.card = m + 1 →\n    PureQubitLoss.IsFullySeparableLocal\n      (PureQubitLoss.partialTraceLocal (PureQubitLoss.rankOneDensity ψ) J))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22dda7c4fb8e45e9d4b26e2abdb9e0454fd2ae43",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition expresses the universal existence question using a normalized complex vector with two local basis labels at each site. It states initial entanglement, entanglement after each loss of the prescribed size, and full separability after each loss of one additional party.",
+      "credit": "Gonçalo M. Quinta, Rui André, Adam Burchardt and Karol Życzkowski posed this question in the concluding remarks of the first preprint version in 2019. Their earlier section presents pure qubit examples for zero loss and for the thresholds that leave two or three qubits at the entangled stage.",
+      "motivation": "The authors ask whether pure states of qubits can realize every admissible threshold for loss of entanglement. One state for a given pair of parameters must work for every choice of the lost parties.",
+      "statement": "For every integer $N\\ge 2$ and every integer $m$ with $0\\le m\\le N-2$, does there exist a unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes N}$ with the following properties?\n\n1. The pure-state density matrix $\\rho=|\\psi\\rangle\\langle\\psi|$ is entangled.\n2. For every set $J$ of exactly $m$ qubits, the reduced state $\\operatorname{Tr}_J(\\rho)$ is entangled.\n3. For every set $J$ of exactly $m+1$ qubits, the reduced state $\\operatorname{Tr}_J(\\rho)$ is fully separable.",
+      "title": "Do pure qubit states realize every admissible particle loss threshold?"
+    },
+    "zh": {
+      "contribution": "形式化命题用每方恰有两个局部基标签的归一化复振幅表示纯态，并逐项表达初始纠缠、任意丢失指定数量的参与方后仍纠缠，以及任意多丢失一方后完全可分。",
+      "credit": "Gonçalo M. Quinta、Rui André、Adam Burchardt 和 Karol Życzkowski 于二〇一九年在预印本第一版结语中提出此问。他们在第四节给出了零抗损以及在仍纠缠时剩余两个或三个量子比特的纯态例子。",
+      "motivation": "原作者询问纯量子比特态能否实现纠缠在粒子丢失后消失的每个容许阈值。每组参与方数量和抗损参数只选一个态，该态必须适用于每一种丢失集合。",
+      "statement": "对每个整数 $N\\ge 2$ 和每个满足 $0\\le m\\le N-2$ 的整数 $m$，是否存在单位向量 $\\psi\\in(\\mathbb C^2)^{\\otimes N}$，满足下列条件？\n\n1. 纯态密度矩阵 $\\rho=|\\psi\\rangle\\langle\\psi|$ 是纠缠的。\n2. 对每个恰含 $m$ 个量子比特的集合 $J$，约化态 $\\operatorname{Tr}_J(\\rho)$ 都是纠缠的。\n3. 对每个恰含 $m+1$ 个量子比特的集合 $J$，约化态 $\\operatorname{Tr}_J(\\rho)$ 都是完全可分的。",
+      "title": "纯量子比特态能否实现每个容许的粒子丢失阈值？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004112-1AF1-PureQubitStatesRealizeEveryAdmissibleLossThreshold",
+  "review_scope": {
+    "boundary_cases": "With zero loss the empty partial trace preserves the original state. At the largest admissible loss size the two tests leave two parties and one party respectively. The two-party case allows zero loss.",
+    "correspondence": {
+      "conclusion": "Every admissible pair has a pure qubit state with initial entanglement, entanglement after every loss of the prescribed size, and full separability after every loss of one more party.",
+      "correspondence": "The two natural parameters precede the normalized existential witness. Both loss-set quantifiers refer to that same witness and have their own exact cardinality guards.",
+      "definitions": "The pure-state density is the complex outer product. The partial trace sums matching lost labels. Separability is a finite convex sum of tensor products of local positive trace-one states.",
+      "hypotheses": "The number of parties is at least two, the loss count is nonnegative and at most the number of parties minus two, and the normalized witness has local dimension two.",
+      "reviewer": "site-review-uFzLs4kv1vEYmMzfQkk1V1-oRQ1-8JgyMtRbnMUVwqs",
+      "scope": "The proposition formalizes open problem a. The five-qubit case is one instance. The minimal dimension and the entanglement optimization in the next two lettered questions have separate conclusions.",
+      "source_statement": "The first arXiv version lists this as open problem a in Section Six, on page ten in the right column before the acknowledgments. Section Three supplies the referenced definition."
+    },
+    "dependencies": "The Lean file imports Mathlib and defines the operators and predicates it uses. The reviewed statement uses the general entanglement and separability tests without any condition of permutation invariance of the witness.",
+    "domains": "The natural parameter types express nonnegative integers. Sites are labelled by the finite type of the given party count and each local basis has two elements.",
+    "nonvacuity": "Both cardinality conditions have instances for each admissible pair because the requested loss sizes are nonnegative and smaller than the party count. Product vectors show that normalization alone is achievable.",
+    "preparer": "site-publication-22dda7c4fb8e45e9d4b26e2abdb9e0454fd2ae43",
+    "reviewer": "site-review-uFzLs4kv1vEYmMzfQkk1V1-oRQ1-8JgyMtRbnMUVwqs",
+    "source_sha256": "d1a3883734c247f221baacf8a2fe04d5e78564d3aea21e5c6bf71a30d88d896c",
+    "target_digest": "37d24228d1782fa7ca27b446cf959e0540b5c9a89424de7bb590cf1f56e01153"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gonçalo M. Quinta",
+      "Rui André",
+      "Adam Burchardt",
+      "Karol Życzkowski"
+    ],
+    "locator": "Preprint version one, Section Six, page ten, right column, open problem a in the final paragraph before Acknowledgments. The definition of resistance to particle loss is in Section Three, page three, right column.",
+    "path": "README.md",
+    "prior_credit": "Quinta, André, Burchardt and Życzkowski posed open problem a. In Section Four, subsection B, they gave pure qubit families for zero loss and for the thresholds that leave two or three qubits. Those families answer the corresponding parameter cases.",
+    "revision": "22dda7c4fb8e45e9d4b26e2abdb9e0454fd2ae43",
+    "sha256": "d1a3883734c247f221baacf8a2fe04d5e78564d3aea21e5c6bf71a30d88d896c"
+  },
+  "source_digest": "d1a3883734c247f221baacf8a2fe04d5e78564d3aea21e5c6bf71a30d88d896c",
+  "sources": {
+    "README.md": {
+      "sha256": "d1a3883734c247f221baacf8a2fe04d5e78564d3aea21e5c6bf71a30d88d896c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A positive semidefinite local density matrix of trace one. -/\ndef PureQubitLoss.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- The matrix of the pure state given by the amplitude function. -/\nnoncomputable def PureQubitLoss.rankOneDensity {n : Type*} [Fintype n]\n    (v : n → ℂ) : Matrix n n ℂ :=\n  vecMulVec v (star v)\n\n/-- Sum the diagonal blocks indexed by the first factor. -/\nnoncomputable def PureQubitLoss.partialTraceFirst {A B : Type*} [Fintype A]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun i j => ∑ a, joint (a, i) (a, j)\n\n/-- Combine basis labels on lost and retained sites. -/\ndef PureQubitLoss.joinLocal {V L : Type} [DecidableEq V] (J : Finset V)\n    (z : J → L) (x : {v : V // v ∉ J} → L) (v : V) : L :=\n  if h : v ∈ J then z ⟨v, h⟩ else x ⟨v, h⟩\n\n/-- Trace out exactly the sites in the loss set. -/\nnoncomputable def PureQubitLoss.partialTraceLocal {V L : Type} [Fintype V] [DecidableEq V]\n    [Fintype L] [DecidableEq L]\n    (ρ : Matrix (V → L) (V → L) ℂ) (J : Finset V) :\n    Matrix ({v : V // v ∉ J} → L) ({v : V // v ∉ J} → L) ℂ :=\n  PureQubitLoss.partialTraceFirst\n    (ρ.submatrix (fun q => PureQubitLoss.joinLocal J q.1 q.2)\n      (fun q => PureQubitLoss.joinLocal J q.1 q.2))\n\n/-- The matrix is a finite convex combination of products of local density states. -/\ndef PureQubitLoss.IsFullySeparableLocal {V L : Type} [Fintype V] [DecidableEq V]\n    [Fintype L] [DecidableEq L]\n    (ρ : Matrix (V → L) (V → L) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → V → PureQubitLoss.DensityState L),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)\n\n/-- Initial entanglement and the two loss thresholds. -/\ndef PureQubitLoss.IsMResistant {V L : Type} [Fintype V] [DecidableEq V]\n    [Fintype L] [DecidableEq L] (m : ℕ) (ψ : (V → L) → ℂ) : Prop :=\n  (¬ PureQubitLoss.IsFullySeparableLocal (PureQubitLoss.rankOneDensity ψ)) ∧\n  (∀ J : Finset V, J.card = m →\n    ¬ PureQubitLoss.IsFullySeparableLocal\n      (PureQubitLoss.partialTraceLocal (PureQubitLoss.rankOneDensity ψ) J)) ∧\n  (∀ J : Finset V, J.card = m + 1 →\n    PureQubitLoss.IsFullySeparableLocal\n      (PureQubitLoss.partialTraceLocal (PureQubitLoss.rankOneDensity ψ) J))\n\n/-- The pure-qubit existence question from the concluding remarks. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N m : ℕ, 2 ≤ N → m + 2 ≤ N →\n    ∃ ψ : (Fin N → Fin 2) → ℂ,\n      (∑ x, Complex.normSq (ψ x)) = 1 ∧ PureQubitLoss.IsMResistant m ψ\n",
+    "state": "preparing",
+    "target_digest": "37d24228d1782fa7ca27b446cf959e0540b5c9a89424de7bb590cf1f56e01153"
+  },
+  "target_id": "proposition"
+}
