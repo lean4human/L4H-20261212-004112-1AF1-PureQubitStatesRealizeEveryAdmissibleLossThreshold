@@ -24,6 +24,30 @@
           "value": "此问检验局部空间固定为二维时，纯态能否实现纠缠在粒子丢失后消失的每个容许阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "With zero loss the empty partial trace preserves the original state. At the largest admissible loss size the two tests leave two parties and one party respectively. The two-party case allows zero loss.",
+        "correspondence": {
+          "conclusion": "Every admissible pair has a pure qubit state with initial entanglement, entanglement after every loss of the prescribed size, and full separability after every loss of one more party.",
+          "correspondence": "The two natural parameters precede the normalized existential witness. Both loss-set quantifiers refer to that same witness and have their own exact cardinality guards.",
+          "definitions": "The pure-state density is the complex outer product. The partial trace sums matching lost labels. Separability is a finite convex sum of tensor products of local positive trace-one states.",
+          "hypotheses": "The number of parties is at least two, the loss count is nonnegative and at most the number of parties minus two, and the normalized witness has local dimension two.",
+          "reviewer": "site-review-uFzLs4kv1vEYmMzfQkk1V1-oRQ1-8JgyMtRbnMUVwqs",
+          "scope": "The proposition formalizes open problem a. The five-qubit case is one instance. The minimal dimension and the entanglement optimization in the next two lettered questions have separate conclusions.",
+          "source_statement": "The first arXiv version lists this as open problem a in Section Six, on page ten in the right column before the acknowledgments. Section Three supplies the referenced definition."
+        },
+        "dependencies": "The Lean file imports Mathlib and defines the operators and predicates it uses. The reviewed statement uses the general entanglement and separability tests without any condition of permutation invariance of the witness.",
+        "domains": "The natural parameter types express nonnegative integers. Sites are labelled by the finite type of the given party count and each local basis has two elements.",
+        "evidence": {
+          "audit_sha256": "4d099177ed4d95893d498bb31c0e999ff27e5e770601ed996e9b46880a0b22f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46639021259d14f7fe982b0321ef5de031319d5dd3114a78ca36a85a0d27daac"
+        },
+        "nonvacuity": "Both cardinality conditions have instances for each admissible pair because the requested loss sizes are nonnegative and smaller than the party count. Product vectors show that normalization alone is achievable.",
+        "preparer": "site-publication-22dda7c4fb8e45e9d4b26e2abdb9e0454fd2ae43",
+        "reviewer": "site-review-uFzLs4kv1vEYmMzfQkk1V1-oRQ1-8JgyMtRbnMUVwqs",
+        "source_sha256": "d1a3883734c247f221baacf8a2fe04d5e78564d3aea21e5c6bf71a30d88d896c",
+        "target_digest": "37d24228d1782fa7ca27b446cf959e0540b5c9a89424de7bb590cf1f56e01153"
+      },
       "source": {
         "authors": [
           "Gonçalo M. Quinta",
@@ -37,7 +61,7 @@
         "revision": "22dda7c4fb8e45e9d4b26e2abdb9e0454fd2ae43",
         "sha256": "d1a3883734c247f221baacf8a2fe04d5e78564d3aea21e5c6bf71a30d88d896c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "37d24228d1782fa7ca27b446cf959e0540b5c9a89424de7bb590cf1f56e01153"
     }
   }
