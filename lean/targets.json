@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004112-1AF1-PureQubitStatesRealizeEveryAdmissibleLossThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $N\\ge 2$ and every integer $m$ with $0\\le m\\le N-2$, does there exist a unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes N}$ with the following properties?\n\n1. The pure-state density matrix $\\rho=|\\psi\\rangle\\langle\\psi|$ is entangled.\n2. For every set $J$ of exactly $m$ qubits, the reduced state $\\operatorname{Tr}_J(\\rho)$ is entangled.\n3. For every set $J$ of exactly $m+1$ qubits, the reduced state $\\operatorname{Tr}_J(\\rho)$ is fully separable.",
+          "title": "Do pure qubit states realize every admissible particle loss threshold?",
+          "value": "The question asks whether pure states with a two dimensional local space can realize every admissible threshold for the disappearance of entanglement after particle loss."
+        },
+        "zh": {
+          "statement": "对每个整数 $N\\ge 2$ 和每个满足 $0\\le m\\le N-2$ 的整数 $m$，是否存在单位向量 $\\psi\\in(\\mathbb C^2)^{\\otimes N}$，满足下列条件？\n\n1. 纯态密度矩阵 $\\rho=|\\psi\\rangle\\langle\\psi|$ 是纠缠的。\n2. 对每个恰含 $m$ 个量子比特的集合 $J$，约化态 $\\operatorname{Tr}_J(\\rho)$ 都是纠缠的。\n3. 对每个恰含 $m+1$ 个量子比特的集合 $J$，约化态 $\\operatorname{Tr}_J(\\rho)$ 都是完全可分的。",
+          "title": "纯量子比特态能否实现每个容许的粒子丢失阈值？",
+          "value": "此问检验局部空间固定为二维时，纯态能否实现纠缠在粒子丢失后消失的每个容许阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gonçalo M. Quinta",
+          "Rui André",
+          "Adam Burchardt",
+          "Karol Życzkowski"
+        ],
+        "locator": "Preprint version one, Section Six, page ten, right column, open problem a in the final paragraph before Acknowledgments. The definition of resistance to particle loss is in Section Three, page three, right column.",
+        "path": "README.md",
+        "prior_credit": "Quinta, André, Burchardt and Życzkowski posed open problem a. In Section Four, subsection B, they gave pure qubit families for zero loss and for the thresholds that leave two or three qubits. Those families answer the corresponding parameter cases.",
+        "revision": "22dda7c4fb8e45e9d4b26e2abdb9e0454fd2ae43",
+        "sha256": "d1a3883734c247f221baacf8a2fe04d5e78564d3aea21e5c6bf71a30d88d896c"
+      },
+      "state": "preparing",
+      "target_digest": "37d24228d1782fa7ca27b446cf959e0540b5c9a89424de7bb590cf1f56e01153"
+    }
+  }
 }
